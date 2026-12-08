@@ -1,0 +1,35 @@
+{
+  "name": "group-ceo-intelligence-centre",
+  "version": "1.0.0",
+  "description": "Group CEO Intelligence Centre - Multi-company business management platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run dev -w apps/api",
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build -w apps/web",
+    "build:api": "npm run build -w apps/api",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker-compose -f infra/docker/docker-compose.yml up -d",
+    "db:down": "docker-compose -f infra/docker/docker-compose.yml down",
+    "db:logs": "docker-compose -f infra/docker/docker-compose.yml logs -f postgres",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:studio": "npm run db:studio -w apps/api"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nixs012/group-ceo-intelligence-centre.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Nixs012/group-ceo-intelligence-centre/issues"
+  },
+  "homepage": "https://github.com/Nixs012/group-ceo-intelligence-centre#readme"
+}
