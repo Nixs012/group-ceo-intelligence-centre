@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "plugins": ["@next/next"],
+  "settings": {
+    "next": {
+      "rootDir": "apps/web"
+    }
+  },
+  "ignorePatterns": ["**/dist/**", "**/.next/**", "node_modules/**"],
+  "rules": {
+    "@next/next/no-html-link-for-pages": "off"
+  }
+}

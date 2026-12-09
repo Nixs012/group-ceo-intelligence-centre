@@ -1,18 +1,19 @@
-import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { drizzle, NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import * as schema from './schema';
 
 @Injectable()
-export class DatabaseService implements OnModuleInit, OnModuleDestroy {
+export class DatabaseService implements OnModuleDestroy {
   private pool: Pool;
   public db: NodePgDatabase<typeof schema>;
 
   constructor(private configService: ConfigService) {
-    // Read connection string, falling back to Docker defaults
-    const connectionString = this.configService.get<string>('DATABASE_URL') ||
-      `postgresql://gcic:gcic_dev_password@${process.env.POSTGRES_HOST || 'localhost'}:${process.env.POSTGRES_PORT || 5432}/${process.env.POSTGRES_DB || 'gcic'}`;
+    const connectionString = this.configService.get<string>('DATABASE_URL');
+    if (!connectionString) {
+      throw new Error('DATABASE_URL must be configured before starting the API.');
+    }
 
     this.pool = new Pool({
       connectionString,
@@ -21,10 +22,6 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     });
 
     this.db = drizzle(this.pool, { schema });
-  }
-
-  async onModuleInit() {
-    await this.checkConnection();
   }
 
   async onModuleDestroy() {

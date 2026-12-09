@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { HealthCheckResponse, HealthCheckResponseSchema } from '@gcic/shared';
+import { HealthCheckResponse } from '@gcic/shared';
 import { DatabaseService } from '../database/database.service';
 
 @Injectable()
@@ -7,7 +7,6 @@ export class HealthService {
   constructor(private readonly databaseService: DatabaseService) {}
 
   async check(): Promise<HealthCheckResponse> {
-    const startTime = Date.now();
     const checks = await Promise.all([
       this.checkDatabase(),
     ]);

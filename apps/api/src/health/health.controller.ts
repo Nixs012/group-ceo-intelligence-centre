@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { HealthService } from './health.service';
-import { HealthCheckResponse, HealthCheckResponseSchema } from '@gcic/shared';
+import { HealthCheckResponse } from '@gcic/shared';
 
 @ApiTags('health')
 @Controller('health')

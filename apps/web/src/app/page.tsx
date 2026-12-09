@@ -1,4 +1,4 @@
-import { metadata } from 'next'
+import ApiConnectivity from './api-connectivity'
 
 export const metadata = {
   title: 'Group CEO Intelligence Centre',
@@ -59,6 +59,7 @@ export default function Dashboard() {
           <p className="text-gray-400">
             Consolidated overview of group performance
           </p>
+          <ApiConnectivity />
         </header>
 
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
