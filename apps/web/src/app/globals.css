@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --gcic-navy: #0d111a;
+  --gcic-panel: #161b26;
+  --gcic-panel-strong: #1b2231;
+  --gcic-teal: #00a896;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--gcic-navy);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 82% -10%, rgba(0, 168, 150, 0.08), transparent 32rem),
+    var(--gcic-navy);
+  color: #e8edf5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(0, 168, 150, 0.32);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,272 +1,127 @@
 import ApiConnectivity from './api-connectivity'
 
-export const metadata = {
-  title: 'Group CEO Intelligence Centre',
-  description: 'Multi-company business management and intelligence platform',
-}
+const kpis = [
+  { label: 'Group revenue', value: 'KES 12.4M', change: '+12.5%', tone: 'teal' },
+  { label: 'Group operating profit', value: 'KES 3.2M', change: '25.8% margin', tone: 'green' },
+  { label: 'Net cash flow', value: 'KES 5.6M', change: '+8.3%', tone: 'blue' },
+]
+
+const companies = [
+  ['Company 01', 'Revenue', 'KES 2.4M', '+12.5%'],
+  ['Company 02', 'Revenue', 'KES 1.8M', '+7.2%'],
+  ['Company 03', 'Revenue', 'KES 1.5M', '+9.8%'],
+  ['Company 04', 'Revenue', 'KES 1.4M', '+4.1%'],
+]
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
-      <nav className="flex items-center justify-between py-4 px-6 border-b border-gray-800">
-        <div className="text-2xl font-bold text-teal-400">
-          GCIC Intelligence Centre
+    <div className="space-y-6">
+      <header>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-400">Executive command centre</p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Executive Dashboard</h1>
+            <p className="mt-2 text-sm text-slate-400">Consolidated group overview</p>
+          </div>
+          <p className="text-xs text-slate-500">Reporting period: Synthetic Q4</p>
         </div>
-        <div className="flex items-center gap-4">
-          {/* Notification bell */}
-          <button
-            aria-label="Notifications"
-            className="relative p-2 hover:bg-gray-800 rounded"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 text-gray-400"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path d="M18 8A2 2 0 0 0 .805 4a2 2 0 0 0-1.395 1.19l-2.057 5.965a2 2 0 0 0 .6 2.363l5.168 1.05a2 2 0 0 0 1.805-.6L18 8Zm-5.45 3.337a.75.75 0 0 0-1.06 1.04l-.295.05L7.5 14.23a.75.75 0 0 0 .218 1.25l2.323 1.365a.75.75 0 0 0 .857-.23l3.094-4.95a.75.75 0 0 0-.526-1.25l-2.597-1.067a.75.75 0 0 0-.58-.07L14.06 9.687l-.567-3.088Zm-3.05-2.2l-2.167-.95a.75.75 0 0 0-.87.25l-.95 2.167a.75.75 0 0 0-.04.828l2.087 1.286a.75.75 0 0 0 .608-.56l1.194-2.318a.75.75 0 0 0-.36-1.01l-.837-.36a.75.75 0 0 0-.78-.18l-.837-.358Zm5.778 6.838a.75.75 0 0 0 1.06-1.04l.295-.05L12.5 15.77a.75.75 0 0 0-.218 1.25l-2.323 1.365a.75.75 0 0 0-.857.23l-3.094-4.95a.75.75 0 0 0.526-1.25l2.597-1.067a.75.75 0 0 0.58-.07L5.94 9.687l.567-3.088Z" />
-            </svg>
-            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-              3
-            </span>
-          </button>
-          {/* User avatar */}
-          <div className="relative p-2 hover:bg-gray-800 rounded">
-            <button aria-label="User menu" className="flex items-center gap-2">
-              <img
-                src="/placeholder-avatar.svg"
-                alt="User"
-                className="h-8 w-8 rounded-full object-cover"
-              />
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 text-gray-400 rotate-180"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path d="M9.06 13.83l-2.47 1.018L5.22 9.5c-.313-.312-.132-1.04.409-1.3l.818-.595 1.678.075c.546.025.767.317.62 1.054l-.371 1.805L10.77 16.07a.75.75 0 0 0 .698.428l1.859-.05c.561.013.788.253.723.873l-.529 1.787 1.625-1.076a.5.5 0 0 0-.15-.576l-1.859.05L9.06 13.83ZM12 6.25l2.105 1.355c.528.34.69 1.21.425 1.83l-.847.838.862 2.27a.5.5 0 0 1-.378.83l-2.09-.95a.5.5 0 0 1-.598-.47l-1.968-.595L12 6.25Zm0 4.3l1.86 1.095a.5.5 0 0 1-.15.576l-2.087.848a.5.5 0 0 1-.598-.47l-1.01-2.09-1.01.208a.5.5 0 0 1-.497-.178l-1.968.594L12 10.55Z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </nav>
+        <p role="note" className="mt-5 rounded-xl border border-amber-500/20 bg-amber-500/[0.07] px-4 py-3 text-sm text-amber-200">
+          Demonstration data only. Figures shown are not live company data.
+        </p>
+        <ApiConnectivity />
+      </header>
 
-      <main className="py-8 px-6">
-        <header className="mb-8">
-          <h1 className="text-3xl font-extrabold tracking-tight mb-2">
-            Executive Dashboard
-          </h1>
-          <p className="text-gray-400">
-            Consolidated overview of group performance
-          </p>
-          <ApiConnectivity />
-        </header>
+      <section aria-label="Key performance indicators" className="grid gap-4 md:grid-cols-3">
+        {kpis.map((kpi) => (
+          <article key={kpi.label} className="rounded-xl border border-slate-800 bg-[#161B26] p-5 shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-500">{kpi.label}</p>
+            <p className="mt-3 text-2xl font-bold text-white">{kpi.value}</p>
+            <p className="mt-3 text-xs font-semibold text-teal-300">{kpi.change}</p>
+          </article>
+        ))}
+      </section>
 
-        <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {/* Company Overview Cards */}
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800 hover:shadow-lg hover:shadow-gray-800/20 transition-shadow">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-gray-500 uppercase tracking-wider">Company 01</p>
-                <p className="text-2xl font-bold">$2.4M Revenue</p>
-              </div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-teal-400"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path d="M9 19c.57 0 1.085-.22 1.464-.64l2.358-3.028A15.33 15.33 0 0 1 18 9.5 1.5 1.5 0 0 1 16.5 8hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5v-1.5c0-2.083-1.737-3.8-3.8-3.8-1.057 0-1.863.128-2.532.382l-3.668 1.475-1.977-3.105a.5.5 0 0 0-.53-.19l-1.329.635a7.137 7.137 0 0 0 .7-2.311l1.681-3.028A5.416 5.416 0 0 1 2 5.25a.75.75 0 0 1 .375-.65L9 3.5a.75.75 0 0 1 .864.438l.697 3.118a.5.5 0 0 0 .428.29l1.528 2.167a.5.5 0 0 0 .374-.19l.678-3.105c.688-.465 1.42-1.083 1.997-1.55l2.358 3.028A15.33 15.33 0 0 1 9 19Zm-5.36-7.75A5.57 5.57 0 0 1 3.5 7.5c0 1.555.36 2.9.645 4.08l1.528 3.105a.5.5 0 0 1-.138.865l-3.051.624c-.438.09-1.13.15-1.95.128l-.655-3.088A5.51 5.51 0 0 1 1.45 7.5c0-2.16.835-3.68 1.875-4.41l1.528-3.105Z" />
-              </svg>
+      <section className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(280px,.8fr)]">
+        <article className="rounded-xl border border-slate-800 bg-[#161B26] p-5 sm:p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-semibold text-white">Portfolio performance</p>
+              <p className="mt-1 text-xs text-slate-500">Synthetic monthly revenue trend</p>
             </div>
-            <div className="bg-gray-800 rounded-lg p-4 mt-4">
-              <p className="text-sm text-gray-400">Growth: +12.5%</p>
-            </div>
+            <span className="rounded-md border border-slate-800 px-2.5 py-1 text-xs text-slate-400">12 months</span>
           </div>
+          <div className="mt-7 flex h-52 items-end gap-2 sm:gap-3" aria-label="Synthetic revenue chart">
+            {[46, 52, 49, 58, 62, 56, 68, 72, 65, 78, 82, 88].map((height, index) => (
+              <div key={index} className="flex h-full flex-1 items-end">
+                <div
+                  className="w-full rounded-t-sm bg-linear-to-t from-teal-700/80 to-teal-400/90 transition-[height] duration-500"
+                  style={{ height: `${height}%` }}
+                  title={`Synthetic month ${index + 1}: ${height}%`}
+                />
+              </div>
+            ))}
+          </div>
+        </article>
 
-          {/* Revenue Card */}
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800 hover:shadow-lg hover:shadow-gray-800/20 transition-shadow">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-gray-500 uppercase tracking-wider">Revenue</p>
-                <p className="text-3xl font-bold text-teal-400">$12.4M</p>
+        <article className="rounded-xl border border-slate-800 bg-[#161B26] p-5 sm:p-6">
+          <p className="text-sm font-semibold text-white">Company overview</p>
+          <div className="mt-4 divide-y divide-slate-800/80">
+            {companies.map(([company, metric, value, change]) => (
+              <div key={company} className="flex items-center justify-between py-3">
+                <div>
+                  <p className="text-sm text-slate-200">{company}</p>
+                  <p className="mt-1 text-xs text-slate-500">{metric}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm font-semibold text-white">{value}</p>
+                  <p className="mt-1 text-xs text-teal-300">{change}</p>
+                </div>
               </div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-teal-400"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path d="M9 19c.57 0 1.085-.22 1.464-.64l2.358-3.028A15.33 15.33 0 0 1 18 9.5 1.5 1.5 0 0 1 16.5 8hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5v-1.5c0-2.083-1.737-3.8-3.8-3.8-1.057 0-1.863.128-2.532.382l-3.668 1.475-1.977-3.105a.5.5 0 0 0-.53-.19l-1.329.635a7.137 7.137 0 0 0 .7-2.311l1.681-3.028A5.416 5.416 0 0 1 2 5.25a.75.75 0 0 1 .375-.65L9 3.5a.75.75 0 0 1 .864.438l.697 3.118a.5.5 0 0 0 .428.29l1.528 2.167a.5.5 0 0 0 .374-.19l.678-3.105c.688-.465 1.42-1.083 1.997-1.55l2.358 3.028A15.33 15.33 0 0 1 9 19Zm-5.36-7.75A5.57 5.57 0 0 1 3.5 7.5c0 1.555.36 2.9.645 4.08l1.528 3.105a.5.5 0 0 1-.138.865l-3.051.624c-.438.09-1.13.15-1.95.128l-.655-3.088A5.51 5.51 0 0 1 1.45 7.5c0-2.16.835-3.68 1.875-4.41l1.528-3.105Z" />
-              </svg>
-            </div>
+            ))}
           </div>
+        </article>
+      </section>
 
-          {/* Profit Card */}
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800 hover:shadow-lg hover:shadow-gray-800/20 transition-shadow">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-gray-500 uppercase tracking-wider">Profit</p>
-                <p className="text-2xl font-bold text-green-400">$3.2M</p>
+      <section className="grid gap-6 lg:grid-cols-2">
+        <article className="rounded-xl border border-slate-800 bg-[#161B26] p-5 sm:p-6">
+          <p className="text-sm font-semibold text-white">Recent activity</p>
+          <div className="mt-4 space-y-3">
+            {[
+              ['Company 03', 'Added a new strategic initiative', '2h ago'],
+              ['Company 05', 'Updated demonstration financials', '4h ago'],
+              ['Group report', 'Published a synthetic market report', '6h ago'],
+            ].map(([title, detail, time]) => (
+              <div key={title} className="flex gap-3 rounded-lg border border-slate-800/70 px-3 py-3">
+                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-teal-400" />
+                <div className="min-w-0">
+                  <p className="text-sm text-slate-200">{title}</p>
+                  <p className="mt-1 text-xs text-slate-500">{detail}</p>
+                </div>
+                <span className="ml-auto shrink-0 text-xs text-slate-600">{time}</span>
               </div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-green-400"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path d="M9 19c.57 0 1.085-.22 1.464-.64l2.358-3.028A15.33 15.33 0 0 1 18 9.5 1.5 1.5 0 0 1 16.5 8hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5v-1.5c0-2.083-1.737-3.8-3.8-3.8-1.057 0-1.863.128-2.532.382l-3.668 1.475-1.977-3.105a.5.5 0 0 0-.53-.19l-1.329.635a7.137 7.137 0 0 0 .7-2.311l1.681-3.028A5.416 5.416 0 0 1 2 5.25a.75.75 0 0 1 .375-.65L9 3.5a.75.75 0 0 1 .864.438l.697 3.118a.5.5 0 0 0 .428.29l1.528 2.167a.5.5 0 0 0 .374-.19l.678-3.105c.688-.465 1.42-1.083 1.997-1.55l2.358 3.028A15.33 15.33 0 0 1 9 19Zm-5.36-7.75A5.57 5.57 0 0 1 3.5 7.5c0 1.555.36 2.9.645 4.08l1.528 3.105a.5.5 0 0 1-.138.865l-3.051.624c-.438.09-1.13.15-1.95.128l-.655-3.088A5.51 5.51 0 0 1 1.45 7.5c0-2.16.835-3.68 1.875-4.41l1.528-3.105Z" />
-              </svg>
-            </div>
-            <div className="bg-gray-800 rounded-lg p-4 mt-4">
-              <p className="text-sm text-gray-400">Margin: 25.8%</p>
-            </div>
+            ))}
           </div>
+        </article>
 
-          {/* Cash Flow Card */}
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800 hover:shadow-lg hover:shadow-gray-800/20 transition-shadow">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-sm text-gray-500 uppercase tracking-wider">Cash Flow</p>
-                <p className="text-2xl font-bold text-blue-400">$5.6M</p>
+        <article className="rounded-xl border border-slate-800 bg-[#161B26] p-5 sm:p-6">
+          <p className="text-sm font-semibold text-white">Notifications</p>
+          <div className="mt-4 space-y-3">
+            {[
+              ['Financial report', 'New demonstration report available', 'Just now'],
+              ['System status', 'Foundation services operating normally', '2h ago'],
+              ['Backup status', 'Scheduled backup completed', 'Yesterday'],
+            ].map(([title, detail, time]) => (
+              <div key={title} className="flex items-start justify-between gap-4 rounded-lg bg-slate-900/50 px-3 py-3">
+                <div>
+                  <p className="text-sm text-slate-300">{title}</p>
+                  <p className="mt-1 text-xs text-slate-500">{detail}</p>
+                </div>
+                <span className="shrink-0 text-xs text-slate-600">{time}</span>
               </div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-blue-400"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path d="M9 19c.57 0 1.085-.22 1.464-.64l2.358-3.028A15.33 15.33 0 0 1 18 9.5 1.5 1.5 0 0 1 16.5 8hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5hv1.5a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5v-1.5c0-2.083-1.737-3.8-3.8-3.8-1.057 0-1.863.128-2.532.382l-3.668 1.475-1.977-3.105a.5.5 0 0 0-.53-.19l-1.329.635a7.137 7.137 0 0 0 .7-2.311l1.681-3.028A5.416 5.416 0 0 1 2 5.25a.75.75 0 0 1 .375-.65L9 3.5a.75.75 0 0 1 .864.438l.697 3.118a.5.5 0 0 0 .428.29l1.528 2.167a.5.5 0 0 0 .374-.19l.678-3.105c.688-.465 1.42-1.083 1.997-1.55l2.358 3.028A15.33 15.33 0 0 1 9 19Zm-5.36-7.75A5.57 5.57 0 0 1 3.5 7.5c0 1.555.36 2.9.645 4.08l1.528 3.105a.5.5 0 0 1-.138.865l-3.051.624c-.438.09-1.13.15-1.95.128l-.655-3.088A5.51 5.51 0 0 1 1.45 7.5c0-2.16.835-3.68 1.875-4.41l1.528-3.105Z" />
-              </svg>
-            </div>
-            <div className="bg-gray-800 rounded-lg p-4 mt-4">
-              <p className="text-sm text-gray-400">Change: +8.3%</p>
-            </div>
+            ))}
           </div>
-        </section>
-
-        {/* Recent Activity */}
-        <section className="mt-8 bg-gray-900 rounded-xl p-6 border border-gray-800">
-          <h2 className="text-xl font-bold mb-4">Recent Activity</h2>
-          <div className="space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-gray-800 rounded flex items-center justify-center flex-shrink-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-teal-400"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M13.59 2.38a.75.75 0 0 0-.66 0L7.23 7.75H4.5a.75.75 0 0 0-.52.44l-1.5 3.35c-.16.35-.06.63.26.78l2.7 1.23 1.56-3.65a.5.5 0 0 1 .58-.1Zm0 0 1.1 4.13 3.98 1.06L15.5 15.05l-.75 3.15a.75.75 0 0 0 .66 0l-5.35-1.8a.75.75 0 0 0-.66 0l-1.1-4.13-3.98 1.06L4.5 7.75l1.5-3.35a.5.5 0 0 1 .26-.78l2.7-1.23ZM8.75 5.25a.75.75 0 0 1 .43-.28l.546 1.45c.178.477.38 1.14.52 1.83l-.35 1.876L8.75 11.5v3.75a.75.75 0 0 1-1.5 0V5.25Zm-.1 7.75l2.5 2.205a.75.75 0 0 1-.66.18L8.2 13.54l-2.35-2.05a.75.75 0 0 1-.66-.18Zm0 0 1.1 4.13 3.98 1.06L13 16.05l-.75 3.15a.75.75 0 0 0 .66 0l-5.35-1.8a.75.75 0 0 0-.66 0L8.85 13.02Z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 flex-1">
-                  Company 03 added new initiative
-                </p>
-                <p className="text-xs text-gray-400">2h ago</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-gray-800 rounded flex items-center justify-center flex-shrink-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-teal-400"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M13.59 2.38a.75.75 0 0 0-.66 0L7.23 7.75H4.5a.75.75 0 0 0-.52.44l-1.5 3.35c-.16.35-.06.63.26.78l2.7 1.23 1.56-3.65a.5.5 0 0 1 .58-.1Zm0 0 1.1 4.13 3.98 1.06L15.5 15.05l-.75 3.15a.75.75 0 0 0 .66 0l-5.35-1.8a.75.75 0 0 0-.66 0l-1.1-4.13-3.98 1.06L4.5 7.75l1.5-3.35a.5.5 0 0 1 .26-.78l2.7-1.23ZM8.75 5.25a.75.75 0 0 1 .43-.28l.546 1.45c.178.477.38 1.14.52 1.83l-.35 1.876L8.75 11.5v3.75a.75.75 0 0 1-1.5 0V5.25Zm-.1 7.75l2.5 2.205a.75.75 0 0 1-.66.18L8.2 13.54l-2.35-2.05a.75.75 0 0 1-.66-.18Zm0 0 1.1 4.13 3.98 1.06L13 16.05l-.75 3.15a.75.75 0 0 0 .66 0l-5.35-1.8a.75.75 0 0 0-.66 0L8.85 13.02Z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 flex-1">
-                  Company 05 updated financials
-                </p>
-                <p className="text-xs text-gray-400">4h ago</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-gray-800 rounded flex items-center justify-center flex-shrink-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-teal-400"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M13.59 2.38a.75.75 0 0 0-.66 0L7.23 7.75H4.5a.75.75 0 0 0-.52.44l-1.5 3.35c-.16.35-.06.63.26.78l2.7 1.23 1.56-3.65a.5.5 0 0 1 .58-.1Zm0 0 1.1 4.13 3.98 1.06L15.5 15.05l-.75 3.15a.75.75 0 0 0 .66 0l-5.35-1.8a.75.75 0 0 0-.66 0l-1.1-4.13-3.98 1.06L4.5 7.75l1.5-3.35a.5.5 0 0 1 .26-.78l2.7-1.23ZM8.75 5.25a.75.75 0 0 1 .43-.28l.546 1.45c.178.477.38 1.14.52 1.83l-.35 1.876L8.75 11.5v3.75a.75.75 0 0 1-1.5 0V5.25Zm-.1 7.75l2.5 2.205a.75.75 0 0 1-.66.18L8.2 13.54l-2.35-2.05a.75.75 0 0 1-.66-.18Zm0 0 1.1 4.13 3.98 1.06L13 16.05l-.75 3.15a.75.75 0 0 0 .66 0l-5.35-1.8a.75.75 0 0 0-.66 0L8.85 13.02Z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 flex-1">
-                  New market report published
-                </p>
-                <p className="text-xs text-gray-400">6h ago</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Notifications */}
-        <section className="mt-8 bg-gray-900 rounded-xl p-6 border border-gray-800">
-          <h2 className="text-xl font-bold mb-4">Notifications</h2>
-          <div className="space-y-3 max-h-80 overflow-y-auto">
-            <div className="flex items-start gap-3 px-2 py-1 bg-gray-800 rounded">
-              <div className="w-8 h-8 bg-teal-600 rounded flex items-center justify-center flex-shrink-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-white"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M10 9a.75.75 0 0 1 .75.75H12.25a.25.25 0 0 1 0 .5h-1.5a.75.75 0 0 1-.75-.75H9.75a.25.25 0 0 1 0-.5h1.5Zm.75 1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM9 12.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm4.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm text-gray-400 flex-1">
-                  New financial report available
-                </p>
-                <p className="text-xs text-gray-500">Just now</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 px-2 py-1 bg-gray-800 rounded">
-              <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center flex-shrink-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-white"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M10 9a.75.75 0 0 1 .75.75H12.25a.25.25 0 0 1 0 .5h-1.5a.75.75 0 0 1-.75-.75H9.75a.25.25 0 0 1 0-.5h1.5Zm.75 1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM9 12.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm4.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm text-gray-400 flex-1">
-                  System update required
-                </p>
-                <p className="text-xs text-gray-500">2h ago</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 px-2 py-1 bg-gray-800 rounded">
-              <div className="w-8 h-8 bg-green-600 rounded flex items-center justify-center flex-shrink-0">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-white"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path d="M10 9a.75.75 0 0 1 .75.75H12.25a.25.25 0 0 1 0 .5h-1.5a.75.75 0 0 1-.75-.75H9.75a.25.25 0 0 1 0-.5h1.5Zm.75 1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM9 12.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm4.5-1.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm text-gray-400 flex-1">
-                  Backup completed successfully
-                </p>
-                <p className="text-xs text-gray-500">Yesterday</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
+        </article>
+      </section>
     </div>
   )
 }

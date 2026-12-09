@@ -8,7 +8,6 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "jsx": "preserve",
-    "baseUrl": ".",
     "paths": {
       "@gcic/shared": [
         "../../packages/shared/src"
